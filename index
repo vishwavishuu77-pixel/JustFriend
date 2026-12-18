@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just Friends | A Special Day ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff6f6;
+    color: #654c55;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d99aaf;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: floatUp 9s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+/* OPENING SCREEN */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+
+    background:
+    radial-gradient(circle at top left, #ffe0e9, transparent 45%),
+    radial-gradient(circle at bottom right, #f8dce4, transparent 45%),
+    #fff8f5;
+
+    position: relative;
+    z-index: 1;
+}
+
+.small-text {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #b77c91;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 13vw, 110px);
+    font-weight: normal;
+    color: #bd718c;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #96717f;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.open-btn {
+    border: none;
+    background: #c77e96;
+    color: white;
+    padding: 15px 38px;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 8px 25px #c77e9635;
+}
+
+.open-btn:hover {
+    transform: translateY(-5px);
+    background: #a95e7a;
+}
+
+.heart {
+    font-size: 28px;
+    margin-top: 35px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+/* MAIN CONTENT */
+
+#mainContent {
+    display: none;
+    padding: 65px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+#mainContent.show {
+    display: block;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 780px;
+    margin: auto;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 57px;
+    font-weight: normal;
+    color: #bd718c;
+    margin-bottom: 35px;
+}
+
+/* LETTER */
+
+.letter {
+    background: #fffdf9;
+    padding: 50px 42px;
+    border-radius: 6px;
+    border: 1px solid #f1dce2;
+    box-shadow: 0 12px 45px #a76b7818;
+    position: relative;
+    line-height: 2;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.letter::before {
+    content: "♡";
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    color: #d99aab;
+    font-size: 25px;
+}
+
+.letter-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #bd718c;
+    margin-bottom: 25px;
+}
+
+.letter-text {
+    white-space: pre-wrap;
+    line-height: 2.2;
+}
+
+/* DIVIDER */
+
+.divider {
+    text-align: center;
+    margin: 65px 0;
+    color: #d59aae;
+    letter-spacing: 12px;
+    font-size: 20px;
+}
+
+/* PHOTO SECTION */
+
+.memories {
+    margin-top: 65px;
+}
+
+.memory-subtitle {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #a5818d;
+    font-size: 14px;
+    margin-top: -20px;
+    margin-bottom: 40px;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.photo-card {
+    background: white;
+    padding: 12px 12px 25px;
+    box-shadow: 0 10px 30px #80505c20;
+    transform: rotate(-3deg);
+    transition: 0.4s;
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.photo-card:hover {
+    transform: rotate(0) translateY(-8px);
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-caption {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    padding-top: 17px;
+    font-style: italic;
+    color: #956779;
+    font-size: 14px;
+}
+
+/* JUST FRIENDS SECTION */
+
+.friends-section {
+    margin-top: 90px;
+    padding: 45px 25px;
+    background: #fffafa;
+    border: 1px solid #f3dfe5;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.friends-section h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    font-weight: normal;
+    color: #bd718c;
+    margin-bottom: 20px;
+}
+
+.friends-section p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 2.1;
+    color: #92727e;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+    text-align: center;
+    margin-top: 90px;
+    padding: 40px 15px;
+}
+
+.final-message h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 58px;
+    color: #bd718c;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.final-message p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    line-height: 2.2;
+    font-size: 16px;
+    color: #8c6c77;
+}
+
+.final-heart {
+    font-size: 35px;
+    margin-top: 30px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #bd899a;
+    font-size: 11px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    #mainContent {
+        padding: 45px 15px;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .letter {
+        padding: 40px 22px;
+        font-size: 13px;
+    }
+
+    .letter-heading {
+        font-size: 35px;
+    }
+
+    .section-title {
+        font-size: 46px;
+    }
+
+    .photos {
+        gap: 17px;
+    }
+
+    .photo-card {
+        padding: 8px 8px 18px;
+    }
+
+    .photo-caption {
+        font-size: 11px;
+    }
+
+    .friends-section {
+        padding: 35px 18px;
+    }
+
+    .friends-section h2 {
+        font-size: 46px;
+    }
+
+    .friends-section p {
+        font-size: 14px;
+    }
+
+    .final-message h2 {
+        font-size: 47px;
+    }
+
+    .final-message p {
+        font-size: 14px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+
+<section class="hero" id="hero">
+
+    <div class="small-text">
+        18 December 2026 • A Special Day
+    </div>
+
+    <h1>Just Friends...</h1>
+
+    <p>
+        One day, one journey,<br>
+        countless little feelings.
+    </p>
+
+    <button class="open-btn" onclick="openLetter()">
+        Open My Letter ♡
+    </button>
+
+    <div class="heart">🤍</div>
+
+</section>
+
+
+<!-- MAIN WEBSITE -->
+
+<main id="mainContent">
+
+<div class="container">
+
+
+    <!-- LETTER -->
+
+    <h2 class="section-title">
+        A Letter From My Heart
+    </h2>
+
+    <div class="letter">
+
+        <div class="letter-heading">
+            To My Just Friend...
+        </div>
+
+        <div class="letter-text">
+
+<!-- ================================= -->
+<!-- WRITE YOUR LETTER BELOW           -->
+<!-- ================================= -->
+
+ඔයාගේ සම්පූර්ණ Letter එක මෙතනට Add කරන්න.
+
+ඔයාට කියන්න තියෙන හැමදේම
+ඔයාගේම වචනවලින් මෙතන ලියන්න.
+
+Paragraph වෙන් කරලා ලියන්න පුළුවන්.
+
+මෙතනින් ඔයාගේ කතාව පටන් ගන්න...
+
+<!-- ================================= -->
+<!-- END OF YOUR LETTER                -->
+<!-- ================================= -->
+
+        </div>
+
+    </div>
+
+
+    <div class="divider">
+        ♡ ✧ ♡
+    </div>
+
+
+    <!-- PHOTOS -->
+
+    <section class="memories">
+
+        <h2 class="section-title">
+            Just Friends, Just Memories
+        </h2>
+
+        <p class="memory-subtitle">
+            A few moments from a special day...
+        </p>
+
+        <div class="photos">
+
+            <div class="photo-card">
+
+                <img src="photo1.jpg" alt="Memory 1">
+
+                <div class="photo-caption">
+                    A beautiful moment...
+                </div>
+
+            </div>
+
+
+            <div class="photo-card">
+
+                <img src="photo2.jpg" alt="Memory 2">
+
+                <div class="photo-caption">
+                    One to remember...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JUST FRIENDS -->
+
+    <section class="friends-section">
+
+        <h2>Just Friends?</h2>
+
+        <p>
+
+            Maybe that's what we call it.<br>
+
+            Maybe that's the simplest way<br>
+            to describe everything.<br><br>
+
+            But some days are special<br>
+            in their own little ways.<br><br>
+
+            And today will always be<br>
+            one of those days. 🤍
+
+        </p>
+
+    </section>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <section class="final-message">
+
+        <h2>One Last Thing...</h2>
+
+        <p>
+
+            Some moments become memories.<br>
+
+            Some memories stay forever.<br>
+
+            And some people leave<br>
+            a special place in our hearts.<br><br>
+
+            Thank you for being part<br>
+            of this little journey.
+
+        </p>
+
+        <div class="final-heart">
+            ♡
+        </div>
+
+    </section>
+
+
+</div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    MADE WITH LOVE ♡
+
+    <br><br>
+
+    Just Friends • A Special Day
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// OPEN LETTER
+
+function openLetter() {
+
+    const content = document.getElementById("mainContent");
+
+    content.classList.add("show");
+
+    document.getElementById("hero").style.display = "none";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML = Math.random() > 0.5 ? "♡" : "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+
+}
+
+setInterval(createHeart, 1000);
+
+</script>
+
+</body>
+</html>
